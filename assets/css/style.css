@@ -558,6 +558,7 @@ nav a:hover {
 
 .img-work img {
     width: 100%;
+    height: auto;
     pointer-events: none;
     border-radius: 3px;
 }
@@ -659,6 +660,29 @@ nav a:hover {
     break-inside: avoid;
     margin-bottom: 20px;
     width: 100%;
+}
+
+/* Masonry built by script.js: images are distributed into flex columns
+   (shortest column first), so every column starts on the same line,
+   every image has the same width and column bottoms stay balanced.
+   The column-count rules above remain as a no-JS fallback. */
+.gallery-grid.is-masonry {
+    column-count: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.gallery-col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gallery-grid.is-masonry .gallery-item {
+    margin-bottom: 0;
 }
 
 .gallery-item img {
@@ -919,6 +943,10 @@ nav a:hover {
     }
     .gallery-item {
         margin-bottom: 15px;
+    }
+    .gallery-grid.is-masonry,
+    .gallery-col {
+        gap: 15px;
     }
     .archive-wrapper {
         padding: 20px 30px;

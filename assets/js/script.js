@@ -562,6 +562,8 @@ const translations = {
         description_nantais: `Imaginez votre pause déjeuner avec vue, entouré de tables de pique-nique au bord d'un lac, un after-work animé par des jeux en plein air et un marché mettant en valeur des créateurs locaux sur fond de musique live… Bienvenue aux « Nantais » ! <a href="https://www.stevenrsl.eu" target="_blank" class="ext-link">Steven Roussel</a> et moi assurons la couverture photo et vidéo de cette guinguette. Notre mission : partager la programmation et mettre en avant l'ambiance conviviale et détendue des événements sur les réseaux sociaux…`,
         project_externatic: "Externatic — La nuit des communautés",
         description_externatic: `Pour l'événement "La nuit des communautés" d'Externatic, à travers la photographie et la vidéo j'ai capturé l'énergie et l'authenticité des interactions pour immortaliser cette célébration de construction communautaire.`,
+        type_fratries: `Documentaire & création de contenu`,
+        description_fratries: `Fratries : une idée simple, devenue réalité. Des colocations où de jeunes adultes, porteurs ou non d'un handicap, vivent ensemble. Tout simplement.<br>Dix à douze personnes par maison. De grandes maisons pensées pour l'autonomie, les vraies rencontres et l'inclusion au quotidien.<br>Documentaire, photographie, contenus pour raconter des histoires qui comptent. Et rappeler pourquoi ce modèle est essentiel.<br>J'ai travaillé avec <a href="https://www.stevenrsl.eu" target="_blank" class="ext-link">Steven Roussel</a> sur ce beau projet.`,
         error: `Cette page n'existe pas.`,
         error_back: `Retournez à l'accueil.`
     },
@@ -590,7 +592,9 @@ const translations = {
         error: `This page does not exist.`,
         error_back: `Return to home page`,
         project_externatic: "Externatic — La nuit des communautés",
-        description_externatic: `For Externatic's "La nuit des communautés" event, I captured the energy and authenticity of the interactions through photography and video to immortalize this community-building celebration.`
+        description_externatic: `For Externatic's "La nuit des communautés" event, I captured the energy and authenticity of the interactions through photography and video to immortalize this community-building celebration.`,
+        type_fratries: `Documentary & content creation`,
+        description_fratries: `Fratries: a simple idea, made real. Shared homes where young adults, with or without disabilities, live together. Quite simply.<br>Ten to twelve people per house. Large homes designed for independence, genuine encounters and everyday inclusion.<br>Documentary, photography, content to tell stories that matter. And to remind us why this model counts.<br>I worked with <a href="https://www.stevenrsl.eu" target="_blank" class="ext-link">Steven Roussel</a> on this beautiful project.`
     }
 };
 
@@ -626,3 +630,57 @@ if (langBtn) {
 
 
 applyTranslations();
+
+// ======================================================
+// 4. GALERIES PHOTO (masonry)
+// ======================================================
+// Répartit les photos dans des colonnes flex : chaque photo va dans la
+// colonne la plus courte. Ratios lus dans les attributs width/height des
+// <img>, donc la mise en page est juste avant même le chargement des images.
+
+function initGalleries() {
+    const grids = document.querySelectorAll('.gallery-grid');
+    if (!grids.length) return;
+
+    const columnCount = () =>
+        window.matchMedia('(max-width: 800px)').matches ? 1 :
+        window.matchMedia('(max-width: 1100px)').matches ? 3 : 4;
+
+    grids.forEach(grid => {
+        const items = [...grid.querySelectorAll('.gallery-item')];
+        const ratios = items.map(item => {
+            const img = item.querySelector('img');
+            const w = Number(img.getAttribute('width')) || img.naturalWidth || 1;
+            const h = Number(img.getAttribute('height')) || img.naturalHeight || 1;
+            return h / w;
+        });
+        let current = 0;
+
+        const layout = () => {
+            const n = columnCount();
+            if (n === current) return;
+            current = n;
+
+            const cols = Array.from({ length: n }, () => {
+                const col = document.createElement('div');
+                col.className = 'gallery-col';
+                return col;
+            });
+            const heights = new Array(n).fill(0);
+
+            items.forEach((item, i) => {
+                const shortest = heights.indexOf(Math.min(...heights));
+                cols[shortest].appendChild(item);
+                heights[shortest] += ratios[i] + 0.06; // 0.06 ≈ gouttière
+            });
+
+            grid.classList.add('is-masonry');
+            grid.replaceChildren(...cols);
+        };
+
+        layout();
+        window.addEventListener('resize', layout);
+    });
+}
+
+initGalleries();
