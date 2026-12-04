@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/s/078840912695/scratchpad/site && exec python3 -m http.server 8765"
+      ],
+      "port": 8765
+    }
+  ]
+}

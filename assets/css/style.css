@@ -106,8 +106,11 @@ nav {
     z-index: 100;
 }
 
-nav > a:first-child {
+.nav-left {
     flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 28px;
 }
 
 .nav-right {
@@ -233,30 +236,41 @@ nav a:hover {
     color: #ffffff;
 }
 
-/* Year labels — inactive at 50% terracotta */
-.title-item .year-label {
-    color: rgba(255, 255, 255, 0.55);
+/* Type labels — inactive at 60% sand */
+.title-item .type-label {
+    color: rgba(201, 186, 164, 0.6); /* --sand at 60% */
     font-size: 18px;
     font-weight: 300;
     letter-spacing: 0.15em;
     margin: 0;
     transition: all 0.3s ease;
-    align-self: start;
+    align-self: baseline;
+    white-space: nowrap;
 }
 
-/* Active year — full terracotta */
-.title-item.active .year-label {
-    color: #ffffff;
+.title-item .type-label::before { content: "("; }
+.title-item .type-label::after { content: ")"; }
+
+/* Active / hovered type — full sand */
+.title-item.active .type-label,
+.title-item:hover .type-label {
+    color: var(--sand);
 }
 
-.title-item:hover .year-label {
-     color: #ffffff;
-}
 
-.title-item.active:hover .year-label {
-    color: #ffffff;
+/* Home tagline — bottom right */
+.home-tagline {
+    position: fixed;
+    right: 48px;
+    bottom: 40px;
+    margin: 0;
+    z-index: 10;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
-
 
 /* ============================
    YEARS SIDEBAR / PAGINATION
@@ -958,6 +972,17 @@ nav a:hover {
         display: flex;
     }
 
+    .home-tagline {
+        right: 24px;
+        bottom: 24px;
+        font-size: 11px;
+    }
+
+    .nav-left,
+    .nav-right {
+        gap: 18px;
+    }
+
     nav {
         padding: 24px 24px;
     }
@@ -1040,12 +1065,12 @@ nav a:hover {
         color: rgba(255, 255, 255, 0.75);
     }
 
-    .title-item .year-label {
+    .title-item .type-label {
         font-size: 9px;
     }
 
     .title-item:hover h2,
-    .title-item:hover .year-label {
+    .title-item:hover .type-label {
         transform: none;
     }
 
