@@ -6,7 +6,7 @@
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": [
         "-c",
-        "cd /private/tmp/claude-501/s/078840912695/scratchpad/site && exec python3 -m http.server 8765"
+        "cd /private/tmp/claude-501/s/569582472972/scratchpad/site && exec python3 -m http.server 8765"
       ],
       "port": 8765
     }
